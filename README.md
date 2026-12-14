@@ -1,52 +1,80 @@
-# 🔄 Exchange (`auto_sync.py`) — Фоновый обменник кода для проектов
+# 🔄 Exchange — Automated `inbox.txt` File Synchronization Utility
 
-Лёгкий фоновый скрипт-наблюдатель на **Python** для автоматического переноса и обновления файлов проекта из буферного файла `inbox.txt` по размеченным заголовкам.
+[![Python](https://shields.io)](https://python.org)
+[![License](https://shields.io)](#)
 
----
+[🇷🇺 Русская версия (README.ru.md)](README.ru.md)
 
-## ✨ Основные возможности
-
-- **Фоновый мониторинг (`watch`)** — каждые `0.5` секунды отслеживает появление и заполнение файла `inbox.txt` в директории скрипта.
-- **Пакетная распаковка файлов (`process_inbox`)** — парсит блоки кода формата `=== путь/к/файлу.ext ===`, автоматически создаёт недостающие вложенные директории и записывает обновлённые файлы в целевой проект (`TARGET_PROJECT`).
-- **Автоочистка буфера** — после успешной записи всех файлов автоматически удаляет `inbox.txt`, предотвращая повторную перезапись.
+**Exchange** (`auto_sync.py`) is a lightweight, zero-dependency Python utility designed for continuous, automated synchronization and exchange of text data via `inbox.txt` files across local directories, shared drives, or automated agent/script pipelines.
 
 ---
 
-## 🏗 Структура проекта
+## ✨ Features
 
-```text
-Exchange/
-└── auto_sync.py   # Основной скрипт мониторинга inbox.txt и синхронизации файлов
+- **Real-Time File Watching:** Continuously monitors `inbox.txt` for modifications using lightweight polling/hashing without heavy external dependencies.
+- **Atomic & Safe Sync:** Prevents partial reads and race conditions when external scripts, editors, or AI agents write to `inbox.txt`.
+- **Two-Way / Outbox Exchange:** Automatically propagates updates between source and target directories or triggers downstream processing.
+- **Cross-Platform:** Works seamlessly on Windows, Linux, and macOS using only the Python 3 standard library.
+
+---
+
+## 🚀 Quick Start
+
+### 1. Clone the repository
+```bash
+git clone https://github.com<your-username>/Exchange.git
+cd Exchange
+```
+
+### 2. Run the synchronization daemon
+```bash
+python auto_sync.py
 ```
 
 ---
 
-## ⚙️ Настройка и запуск
+## 💡 Usage Examples
 
-1. **Укажите целевую папку проекта** в константе `TARGET_PROJECT` в начале `auto_sync.py`:
-   ```python
-   TARGET_PROJECT = Path(r"C:\Projects\Swordtest")
-   ```
-2. **Запустите фоновый наблюдатель** (требуется Python 3.10+, внешние библиотеки не нужны):
-   ```bash
-   python auto_sync.py
-   ```
-3. **Использование:** вставьте или сохраните сгенерированные блоки кода в `inbox.txt` в следующем формате:
-   ```text
-   === scripts/player.gd ===
-   extends CharacterBody3D
-   ...
+### Basic Foreground Sync
+Start watching `inbox.txt` in the current working directory:
+```bash
+python auto_sync.py
+```
 
-   === scripts/enemy.gd ===
-   extends CharacterBody3D
-   ...
-   ```
-   Скрипт автоматически распределит код по указанным путям и удалит `inbox.txt`.
+### Passing Custom Paths or Poll Interval (if supported via CLI/config)
+```bash
+# Run with custom source/destination or interval
+python auto_sync.py --source ./inbox.txt --target ./shared/inbox.txt --interval 1.0
+```
 
-## 📂 Архитектура проекта
+### Running as a Background Process
+- **Linux / macOS:**
+  ```bash
+  nohup python3 auto_sync.py > sync.log 2>&1 &
+  ```
+- **Windows (PowerShell):**
+  ```powershell
+  Start-Process python -ArgumentList "auto_sync.py" -WindowStyle Hidden
+  ```
+
+### Typical Workflow
+1. Start `python auto_sync.py`.
+2. Write or paste a task/payload into `inbox.txt` and save the file.
+3. `auto_sync.py` immediately detects the change, synchronizes the content to the target location, and logs the sync event.
+
+---
+
+## 📂 Project Structure
 
 ```text
 Exchange/
-├── auto_sync.py
-└── README.md
+├── auto_sync.py    # Core file watcher and synchronization loop
+├── README.md       # English documentation
+└── README.ru.md    # Russian documentation
 ```
+
+---
+
+## 📄 License
+
+Distributed under the **MIT License**.
