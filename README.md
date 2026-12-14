@@ -1,7 +1,7 @@
 # 🔄 Exchange — Automated `inbox.txt` File Synchronization Utility
 
 [![Python](https://shields.io)](https://python.org)
-[![License](https://shields.io)](#)
+[![License](https://shields.io)](LICENSE)
 
 [🇷🇺 Русская версия (README.ru.md)](README.ru.md)
 
@@ -22,7 +22,7 @@
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com<your-username>/Exchange.git
+git clone https://github.com
 cd Exchange
 ```
 
@@ -41,9 +41,8 @@ Start watching `inbox.txt` in the current working directory:
 python auto_sync.py
 ```
 
-### Passing Custom Paths or Poll Interval (if supported via CLI/config)
+### Passing Custom Paths or Poll Interval
 ```bash
-# Run with custom source/destination or interval
 python auto_sync.py --source ./inbox.txt --target ./shared/inbox.txt --interval 1.0
 ```
 
@@ -69,6 +68,7 @@ python auto_sync.py --source ./inbox.txt --target ./shared/inbox.txt --interval 
 ```text
 Exchange/
 ├── auto_sync.py    # Core file watcher and synchronization loop
+├── LICENSE         # MIT License
 ├── README.md       # English documentation
 └── README.ru.md    # Russian documentation
 ```
@@ -77,13 +77,4 @@ Exchange/
 
 ## 📄 License
 
-Distributed under the **MIT License**.
-
-## 📂 Архитектура проекта
-
-```text
-Exchange/
-├── auto_sync.py
-├── README.md
-└── README.ru.md
-```
+Distributed under the **MIT License**. See [LICENSE](LICENSE) for details.

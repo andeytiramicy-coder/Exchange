@@ -1,7 +1,7 @@
 # 🔄 Exchange — Утилита автоматической синхронизации файлов `inbox.txt`
 
 [![Python](https://shields.io)](https://python.org)
-[![License](https://shields.io)](#)
+[![License](https://shields.io)](LICENSE)
 
 [🇬🇧 English version (README.md)](README.md)
 
@@ -22,7 +22,7 @@
 
 ### 1. Клонируйте репозиторий
 ```bash
-git clone https://github.com<your-username>/Exchange.git
+git clone https://github.com
 cd Exchange
 ```
 
@@ -43,7 +43,6 @@ python auto_sync.py
 
 ### Указание путей и интервала опроса
 ```bash
-# Запуск с пользовательскими путями и интервалом проверки
 python auto_sync.py --source ./inbox.txt --target ./shared/inbox.txt --interval 1.0
 ```
 
@@ -69,6 +68,7 @@ python auto_sync.py --source ./inbox.txt --target ./shared/inbox.txt --interval 
 ```text
 Exchange/
 ├── auto_sync.py    # Основной модуль мониторинга и синхронизации файлов
+├── LICENSE         # Лицензия MIT
 ├── README.md       # Документация на английском языке
 └── README.ru.md    # Документация на русском языке
 ```
@@ -77,4 +77,4 @@ Exchange/
 
 ## 📄 Лицензия
 
-Распространяется под лицензией **MIT License**.
+Распространяется под лицензией **MIT License**. Подробнее см. в файле [LICENSE](LICENSE).
