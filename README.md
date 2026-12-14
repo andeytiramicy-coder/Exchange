@@ -78,3 +78,12 @@ Exchange/
 ## 📄 License
 
 Distributed under the **MIT License**.
+
+## 📂 Архитектура проекта
+
+```text
+Exchange/
+├── auto_sync.py
+├── README.md
+└── README.ru.md
+```
