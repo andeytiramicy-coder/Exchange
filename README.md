@@ -1,16 +1,27 @@
-# Exchange Workspace Sync
+# Exchange — Real-Time Workspace Sync CLI
 
-Lightweight CLI developer tool and real-time file watcher for automated multi-directory workspace synchronization.
+![Stack](https://shields.ioPython-CLI-3776AB?logo=python&logoColor=white) ![Type](https://shields.ioSync-Real_Time-1F6FEB) ![Build](https://shields.iobuild-passing-brightgreen)
 
-![Stack](https://shields.ioPython-CLI-3776AB)
-![Module](https://shields.ioSync-Real_Time-1F6FEB)
+Lightweight developer CLI utility and debounced filesystem watcher for automated multi-directory synchronization.
 
-> ???? **English** | ???? [??????? ??????](README.ru.md)
+## Key Features
 
-## Quick Start (Python / CLI)
+- **Debounced File Watcher** — batches rapid IDE saves into atomic sync passes.
+- **Ignore Rule Engine** — skips build artifacts, virtualenvs, and cache trees.
+- **Zero-Dependency Core** — fast cross-platform execution using Python stdlib.
+
+## System Architecture
+
+| Module | Responsibility |
+| :--- | :--- |
+| `main.py` | CLI entry point and configuration loader |
+| `watcher.py` | Filesystem event listener with debounce timer |
+| `sync_core.py` | Incremental diff copier and ignore filter |
+
+## Quick Start
 
 ```bash
-git clone https://github.comandeytiramicy-coder/Exchange.git
+git clone https://github.comExchange.git
 cd Exchange
 python main.py
 ```
