@@ -1,9 +1,9 @@
 # Exchange — Real-Time Multi-Directory Workspace Sync CLI
 
-![Python](https://shields.io)
-![Architecture](https://shields.io)
-![Watcher](https://shields.io)
-![License](https://shields.io)
+![Python](https://img.shields.io/badge/Exchange-active-2EA043)
+![Architecture](https://img.shields.io/badge/Exchange-active-2EA043)
+![Watcher](https://img.shields.io/badge/Exchange-active-2EA043)
+![License](https://img.shields.io/badge/Exchange-active-2EA043)
 
 > **Low-latency, bi-directional and multi-target workspace synchronization engine built in Python.** Monitors local directories via OS-level filesystem events, coalesces rapid editor saves through a configurable debounce queue, filters paths with `.gitignore`-compatible rules, and mirrors file mutations cleanly across target workspaces.
 
@@ -41,7 +41,8 @@
 Clone the repository and install dependencies into a dedicated virtual environment:
 
 ```bash
-git clone https://github.com
+git clone https://github.com/andeytiramicy-coder/Exchange.git
+
 cd Exchange
 python -m venv .venv
 .venv\Scripts\activate
